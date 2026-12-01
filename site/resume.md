@@ -3,114 +3,97 @@ layout: page.html
 title: Resume
 ---
 
-# **Glenn Van De Putte**
+# Glenn Van De Putte
 
-**Frontend Developer**  
-📍 _Antwerp, Belgium_
+**Frontend Developer** · 📍 _Antwerp, Belgium_
 
-✉️ [vdputteglenn@gmail.com](mailto:vdputteglenn@gmail.com)
-
-🔗 [LinkedIn](https://www.linkedin.com/in/glenn-van-de-putte)
-
-🌍 [Personal Website](https://www.gvdp.be)
-
-👨‍💻 [Github Profile](https://github.com/gvdp)
+✉️ [vdputteglenn@gmail.com](mailto:vdputteglenn@gmail.com) · 🔗 [LinkedIn](https://www.linkedin.com/in/glenn-van-de-putte) · 👨‍💻 [GitHub](https://github.com/gvdp) · 🌍 [gvdp.be](https://www.gvdp.be)
 
 ---
 
-## **Summary**
+## Summary
 
-Experienced **Full Stack Software Developer** with a strong background in the information technology and services industry, specializing in **frontend development** using any client side Javascript framework (mainly Ember.js, React, Angular, ...). Passionate about building user-centric digital solutions, optimizing software processes, and solving complex problems.
+Frontend developer with **8+ years of software development experience** and a background in **test automation and QA** going back to 2013. I build web applications in **TypeScript** with **Ember.js**, **React** and **Angular**, and I'm comfortable working across the stack with **Laravel** and **Spring Boot**. My testing roots show in how I work: I care about maintainable code, reliable releases and automated pipelines that catch problems early.
 
 ---
 
-## **Experience**
+## Experience
 
-### **Verhaert | Digital Innovation (Formerly Bagaar)**
+### Verhaert | Digital Innovation _(formerly Bagaar)_
 
 **Frontend Developer**  
-_December 2021 - Present (4 years)_  
-📍 _Antwerp, Belgium_
+_December 2021 – Present_ · 📍 _Antwerp, Belgium_
 
-- Developing and maintaining high-quality frontend applications using **Ember.js**.
-- Assisting in developing features in **Laravel** backend services.
-- Collaborating with multidisciplinary teams to drive digital innovation projects.
+- Build and maintain frontend applications in **Ember.js** for digital innovation projects.
+- Develop features in **Laravel** backend services, delivering changes end to end.
+- Work with designers, backend developers and project managers in multidisciplinary teams.
 
-### **Ordina Belgium**
+### Ordina Belgium
 
 **Software Developer**  
-_January 2018 - November 2021 (3 years 11 months)_
-📍 _Mechelen, Belgium_
+_January 2018 – November 2021 (3 years 11 months)_ · 📍 _Mechelen, Belgium_
 
-- Developed scalable software solutions using **Spring Boot**, and **Angular**.
-- Automated processes and build steps using CI tools like **Jenkins**, reducing manual testing time and enhancing team efficiency.
+- Built applications with **Spring Boot** and **Angular**.
+- Automated build and test steps in **Jenkins** CI pipelines, cutting manual testing time for the team.
 
 **Test Engineer**  
-_August 2014 - January 2018 (3 years 6 months)_  
-📍 _Mechelen, Belgium_
+_August 2014 – January 2018 (3 years 6 months)_ · 📍 _Mechelen, Belgium_
 
-- Executed **automated regression testing** using various tools and frameworks.
-- Designed test scripts, which improved test coverage and reduced bugs in production.
+- Ran **automated regression testing** with a range of tools and frameworks.
+- Designed test scripts that increased test coverage and reduced production bugs.
 
-### **Sogeti**
+### Sogeti
 
 **Test Consultant**  
-_May 2013 - July 2014 (1 year 3 months)_  
-📍 _Evere, Belgium_
+_May 2013 – July 2014 (1 year 3 months)_ · 📍 _Evere, Belgium_
 
-- Managed testing projects with **TMap Next** and **HP Quality Center**.
-- Supported clients in enhancing the quality of their software through comprehensive testing practices.
-
----
-
-## **Technical Skills**
-
-- **Frontend Development**: Ember.js, Angular, React, Vue.js
-- **Programming Languages**: JavaScript, TypeScript, PHP, Java
-- **Backend Development**: Spring Boot, Node.js, Laravel
-- **DevOps & CI/CD**: Jenkins, Docker, Gitlab, Github Actions
-- **Testing & QA**: Selenium, Cypress, Jest, Automated Regression Testing
-- **Cloud Services**: AWS, Azure
-- **Project Management Tools**: Jira, Trello, Slack
+- Managed testing projects using **TMap Next** and **HP Quality Center**.
+- Helped clients improve software quality through structured testing practices.
 
 ---
 
-## **Education**
+## Technical Skills
 
-### **Universiteit Antwerpen**
-
-**Bachelor of Science (B.S.), Physics** (2012)
-
-### **Moretus Ekeren**
-
-**Latin - Maths** (2008)
+- **Frontend**: Ember.js, React, Angular, Vue.js, HTML, CSS, Tailwind CSS
+- **Languages**: TypeScript, JavaScript, PHP, Java
+- **Backend**: Laravel, Node.js, Spring Boot
+- **DevOps & CI/CD**: GitHub Actions, GitLab CI, Jenkins, Docker
+- **Testing & QA**: Cypress, Jest, Selenium, automated regression testing
+- **Cloud**: AWS, Azure
+- **Tools**: Git, Jira, Trello, Slack
 
 ---
 
-## **Certifications**
+## Education
 
-- ISTQB - BCS Certified Tester Foundation Level
+**Bachelor of Science (B.S.), Physics** – Universiteit Antwerpen (2012)
+
+---
+
+## Certifications
+
+- AWS Certified Cloud Practitioner
+- Certified Scrum Master
+- ISTQB Certified Tester Foundation Level (BCS)
 - TMap Next Test Engineer
-- Amazon Web Services Cloud Practitioner
-- Certified SCRUM Master
 
 ---
 
-## **Languages**
+## Languages
 
-- **English**: _Full Professional Proficiency_
-- **Dutch**: _Native or Bilingual Proficiency_
-- **French**: _Professional Working Proficiency_
+- **Dutch**: Native
+- **English**: Full professional proficiency
+- **French**: Professional working proficiency
 
 ---
 
-## **Additional Interests**
+## Interests
 
-- **Music**: Passionate about playing the guitar, especially blues and rock.
-- **Soccer**: Active player and volunteer, involved in event organization and website management for the local soccer team.
-- **Running**: Recently finished a second half marathon.
-- **IOT / 3D Printing**: Interested in creating simple improvements for my own modest smart home
-- **Sustainability**: Interested in technology solutions for climate change and eco-friendly initiatives.
+- **Music**: Guitar, mostly blues and rock, and live concerts whenever I can.
+- **Soccer**: Player and volunteer for my local club, helping with event organization and running the club website.
+- **Running**: Three half marathons completed, with a first full marathon planned.
+- **IoT & 3D printing**: Small tinkering projects for my own smart home.
+- **Sustainability**: Interested in technology that helps tackle climate change.
 
 ---
 
