@@ -7,7 +7,7 @@ title: About Me
 
 A software engineer dedicated to building thoughtful digital experiences.
 
-I'm **Glenn**, a frontend developer based in Antwerp. I work primarily with Ember.js and React, building web applications that are both functional and user-friendly. Over time, I've expanded into other areas of software development, including backend work—mainly with Laravel—giving me a more complete perspective on building full-stack applications.
+I'm **Glenn**, a full stack developer based in Antwerp. I work primarily with Ember.js and React, building web applications that are both functional and user-friendly. Over time, I've expanded into other areas of software development, including backend work—mainly with Laravel—giving me a more complete perspective on building full-stack applications.
 
 My path into software development wasn't entirely straightforward. I started in manual testing, moved into test automation, and eventually found my way to frontend development—where I've been ever since. Along the way, I've worked with companies like Verhaert, Bagaar, and Ordina, handling everything from frontend and backend work to improving testing workflows.
 

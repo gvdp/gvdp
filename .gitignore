@@ -31,3 +31,5 @@
 
 _site
 .eslintcache
+# generated resume PDF (pnpm pdf)
+/resume.pdf

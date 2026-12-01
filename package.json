@@ -13,6 +13,7 @@
     "lint:format": "prettier --check .",
     "lint:format:fix": "prettier --write .",
     "lint:js": "eslint . --cache",
+    "pdf": "pandoc site/resume.md --template=pdf/resume.typ --lua-filter=pdf/resume.lua --pdf-engine=typst --pdf-engine-opt=--font-path=pdf/fonts -o resume.pdf",
     "prepare": "husky",
     "start": "concurrently \"pnpm:dev:*\""
   },

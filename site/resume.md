@@ -5,7 +5,7 @@ title: Resume
 
 # Glenn Van De Putte
 
-**Frontend Developer** · 📍 _Antwerp, Belgium_
+**Full Stack Developer** · 📍 _Antwerp, Belgium_
 
 ✉️ [vdputteglenn@gmail.com](mailto:vdputteglenn@gmail.com) · 🔗 [LinkedIn](https://www.linkedin.com/in/glenn-van-de-putte) · 👨‍💻 [GitHub](https://github.com/gvdp) · 🌍 [gvdp.be](https://www.gvdp.be)
 
@@ -13,7 +13,7 @@ title: Resume
 
 ## Summary
 
-Frontend developer with **8+ years of software development experience** and a background in **test automation and QA** going back to 2013. I build web applications in **TypeScript** with **Ember.js**, **React** and **Angular**, and I'm comfortable working across the stack with **Laravel** and **Spring Boot**. My testing roots show in how I work: I care about maintainable code, reliable releases and automated pipelines that catch problems early.
+Full stack developer with **8+ years of software development experience** and a background in **test automation and QA** going back to 2013. I build web applications in **TypeScript** with **Ember.js**, **React** and **Angular**, backed by services in **Laravel** and **Spring Boot**. My testing roots show in how I work: I care about maintainable code, reliable releases and automated pipelines that catch problems early.
 
 ---
 
