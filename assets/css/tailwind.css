@@ -728,6 +728,12 @@
       text-decoration-line: underline;
     }
   }
+  .focus-visible\:text-primary:focus-visible {
+    color: var(--theme-color-primary);
+  }
+  .focus-visible\:underline:focus-visible {
+    text-decoration-line: underline;
+  }
   .active\:animate-ping:active {
     animation: var(--animate-ping);
   }
