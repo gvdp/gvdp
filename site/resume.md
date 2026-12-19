@@ -7,7 +7,7 @@ title: Resume
 
 **Full Stack Developer** · 📍 _Antwerp, Belgium_
 
-✉️ [vdputteglenn@gmail.com](mailto:vdputteglenn@gmail.com) · 🔗 [LinkedIn](https://www.linkedin.com/in/glenn-van-de-putte) · 👨‍💻 [GitHub](https://github.com/gvdp) · 🌍 [gvdp.be](https://www.gvdp.be)
+✉️ [vdputteglenn@gmail.com](mailto:vdputteglenn@gmail.com) · 🔗 [LinkedIn](https://www.linkedin.com/in/glenn-van-de-putte/) · 👨‍💻 [GitHub](https://github.com/gvdp) · 🌍 [gvdp.be](https://www.gvdp.be)
 
 ---
 
