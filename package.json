@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "concurrently \"pnpm:build:*\"",
-    "build:11ty": "eleventy --pathprefix=/gvdp/",
+    "build:11ty": "eleventy",
     "build:css": "tailwindcss -i styles/app.css -o _site/assets/css/tailwind.css --postcss",
     "dev:11ty": "eleventy --serve",
     "dev:css": "tailwindcss -i styles/app.css -o _site/assets/css/tailwind.css --watch --postcss",

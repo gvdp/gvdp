@@ -62,9 +62,6 @@ jobs:
           path: ./node_modules
           key: ${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
       - run: pnpm build
-      # The site is built with the /gvdp/ path prefix, so serve it from that subpath
-      - name: Move build under /gvdp/
-        run: mkdir lighthouse-site && mv _site lighthouse-site/gvdp
       - name: Run Lighthouse
         id: lighthouse
         uses: treosh/lighthouse-ci-action@v12

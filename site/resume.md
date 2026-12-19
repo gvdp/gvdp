@@ -1,6 +1,6 @@
 ---
 layout: page.html
-title: Resume
+title: Resume · Glenn Van De Putte
 ---
 
 # Glenn Van De Putte

@@ -1,8 +1,8 @@
 {
   "ci": {
     "collect": {
-      "staticDistDir": "./lighthouse-site",
-      "url": ["http://localhost/gvdp/", "http://localhost/gvdp/resume/"],
+      "staticDistDir": "./_site",
+      "url": ["http://localhost/", "http://localhost/resume/"],
       "numberOfRuns": 3
     },
     "assert": {
