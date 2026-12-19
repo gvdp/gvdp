@@ -33,3 +33,7 @@ _site
 .eslintcache
 # generated resume PDF (pnpm pdf)
 /resume.pdf
+
+# Lighthouse CI output and audit copy of the site
+.lighthouseci
+/lighthouse-site
