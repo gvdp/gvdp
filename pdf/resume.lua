@@ -248,7 +248,61 @@ local function is_web_only(block)
   return first and first.t == 'RawInline' and first.format == 'html'
 end
 
+-- Whole years between a 'YYYY-MM' start month and today; mirrors the
+-- yearsSince filter in eleventy.config.js.
+local function years_since(since)
+  local year, month = since:match('^(%d%d%d%d)-(%d%d)')
+  if not year then
+    error('yearsSince expects a YYYY-MM date, got: ' .. since)
+  end
+  local now = os.date('*t')
+  return now.year - tonumber(year) - (now.month < tonumber(month) and 1 or 0)
+end
+
+-- Resolves the Liquid expressions Eleventy evaluates on the website, e.g.
+-- "{{ experienceSince | yearsSince }}" (front matter key piped through a
+-- filter). Pandoc splits them over several Str/Space tokens, so they are
+-- joined back first. Unsupported expressions fail the build rather than
+-- leaking template syntax into the PDF.
+local function expand_templates(doc)
+  local function eval(expr)
+    local key, filter = expr:match('^%s*([%w_]+)%s*|%s*([%w_]+)%s*$')
+    if filter == 'yearsSince' and doc.meta[key] then
+      return tostring(years_since(stringify(doc.meta[key])))
+    end
+    error('Unsupported template expression in resume.md: {{' .. expr .. '}}')
+  end
+
+  return doc:walk({
+    Inlines = function(inlines)
+      local result = pandoc.Inlines({})
+      local i = 1
+      while i <= #inlines do
+        local el = inlines[i]
+        if el.t == 'Str' and el.text:find('{{', 1, true) then
+          local text, j = el.text, i
+          while not text:find('}}', 1, true) and j < #inlines do
+            j = j + 1
+            text = text .. stringify(inlines[j])
+          end
+          text = text:gsub('{{(.-)}}', eval)
+          if text:find('{[{%%]') then
+            error('Unresolved template syntax in resume.md: ' .. text)
+          end
+          result:insert(pandoc.Str(text))
+          i = j + 1
+        else
+          result:insert(el)
+          i = i + 1
+        end
+      end
+      return result
+    end,
+  })
+end
+
 function Pandoc(doc)
+  doc = expand_templates(doc)
   local name, subtitle, address = '', '', ''
   local info = {}
   local sections = {}

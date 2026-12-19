@@ -1,6 +1,9 @@
 ---
 layout: page.html
 title: Resume
+# Start of my software development career (YYYY-MM); used by the yearsSince
+# filter below and by pdf/resume.lua.
+experienceSince: '2018-01'
 ---
 
 # Glenn Van De Putte
@@ -13,7 +16,7 @@ title: Resume
 
 ## Summary
 
-Full stack developer with **8+ years of software development experience** and a background in **test automation and QA** going back to 2013. I build web applications in **TypeScript** with **Ember.js**, **React** and **Angular**, backed by services in **Laravel** and **Spring Boot**. My testing roots show in how I work: I care about maintainable code, reliable releases and automated pipelines that catch problems early.
+Full stack developer with **{{ experienceSince | yearsSince }}+ years of software development experience** and a background in **test automation and QA** going back to 2013. I build web applications in **TypeScript** with **Ember.js**, **React** and **Angular**, backed by services in **Laravel** and **Spring Boot**. My testing roots show in how I work: I care about maintainable code, reliable releases and automated pipelines that catch problems early.
 
 ---
 
