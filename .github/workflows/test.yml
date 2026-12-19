@@ -47,3 +47,42 @@ jobs:
           path: ./node_modules
           key: ${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
       - run: pnpm build
+
+  lighthouse:
+    needs: deps
+    runs-on: ubuntu-latest
+    name: Lighthouse
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: jdx/mise-action@v5.6.2
+      - uses: actions/cache@v6.1.0
+        with:
+          path: ./node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm build
+      # The site is built with the /gvdp/ path prefix, so serve it from that subpath
+      - name: Move build under /gvdp/
+        run: mkdir lighthouse-site && mv _site lighthouse-site/gvdp
+      - name: Run Lighthouse
+        id: lighthouse
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          artifactName: lighthouse-reports
+      - name: Write scores to job summary
+        if: always() && steps.lighthouse.outputs.manifest
+        env:
+          MANIFEST: ${{ steps.lighthouse.outputs.manifest }}
+        run: |
+          {
+            echo '## Lighthouse scores'
+            echo
+            echo '| Page | Performance | Accessibility | Best practices | SEO |'
+            echo '| --- | --- | --- | --- | --- |'
+            echo "$MANIFEST" | jq -r '.[] | select(.isRepresentativeRun) | "| \(.url | sub("^https?://[^/]+"; "")) | \(.summary.performance * 100 | round) | \(.summary.accessibility * 100 | round) | \(.summary["best-practices"] * 100 | round) | \(.summary.seo * 100 | round) |"'
+            echo
+            echo 'Full HTML reports are in the `lighthouse-reports` artifact.'
+          } >> "$GITHUB_STEP_SUMMARY"
