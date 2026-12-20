@@ -26,6 +26,14 @@ jobs:
           key: ${{ runner.os }}-eleventy-fetch-cache
       - run: pnpm install
       - run: pnpm build
+      - name: Install pandoc
+        uses: pandoc/actions/setup@v1
+      - name: Install typst
+        uses: typst-community/setup-typst@v4
+      - name: Build resume PDF
+        run: |
+          pnpm pdf
+          cp resume.pdf _site/resume.pdf
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4.1.0
         with:
