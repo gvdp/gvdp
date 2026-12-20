@@ -37,3 +37,7 @@ _site
 # Lighthouse CI output and audit copy of the site
 .lighthouseci
 /lighthouse-site
+
+# Accessibility check (pa11y-ci) output and audit copy of the site
+/a11y-site
+/a11y-report.json

@@ -48,6 +48,52 @@ jobs:
           key: ${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
       - run: pnpm build
 
+  accessibility:
+    needs: deps
+    runs-on: ubuntu-latest
+    name: Accessibility (axe, report only)
+    # Report-only for now: switch this off once the reported violations are fixed
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: jdx/mise-action@v5.6.2
+      - uses: actions/cache@v6.1.0
+        with:
+          path: ./node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm build
+      # The site is built with the /gvdp/ path prefix, so serve it from that subpath
+      - name: Serve build under /gvdp/
+        run: |
+          mkdir a11y-site && mv _site a11y-site/gvdp
+          python3 -m http.server 8080 --directory a11y-site &
+          timeout 30 sh -c 'until curl -sf http://localhost:8080/gvdp/ > /dev/null; do sleep 1; done'
+      - name: Run axe via pa11y-ci
+        # pa11y-ci exits non-zero when it finds issues; the next step reports them
+        run: pnpm dlx pa11y-ci@4 --config .pa11yci.json --json > a11y-report.json || true
+      - name: Report violations
+        run: |
+          jq -r '
+            .results | to_entries[] | .key as $url | .value[]
+            | select(type == "object")
+            | "[\(.runnerExtras.impact // .type)] \(.code) on \($url)\n  \(.message)\n  element: \(.selector)\n  \(.context)\n"
+          ' a11y-report.json
+          {
+            echo '## Accessibility (axe)'
+            echo
+            echo "Total issues: $(jq '.total' a11y-report.json) (report only, does not fail the build)"
+            echo
+            echo '| Page | Impact | Rule | Element |'
+            echo '| --- | --- | --- | --- |'
+            jq -r '
+              .results | to_entries[] | .key as $url | .value[]
+              | select(type == "object")
+              | "| \($url | sub("^https?://[^/]+"; "")) | \(.runnerExtras.impact // .type) | \(.code) | `\(.selector | gsub("\\|"; "\\\\|"))` |"
+            ' a11y-report.json
+          } >> "$GITHUB_STEP_SUMMARY"
+
   lighthouse:
     needs: deps
     runs-on: ubuntu-latest
