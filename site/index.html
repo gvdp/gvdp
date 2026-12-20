@@ -3,17 +3,15 @@ layout: layout.html
 title: GVDP
 ---
 
-<head>
-  <script type="module">
-    import { animate, svg, stagger } from 'https://cdn.jsdelivr.net/npm/animejs/+esm'
-    animate(svg.createDrawable('#initials path'), {
-      ease: 'easeInOutSine',
-      duration: 3000,
-      draw: '0 1',
-      delay: stagger(400, { start: 100 }),
-    })
-  </script>
-</head>
+<script type="module">
+  import { animate, svg, stagger } from 'https://cdn.jsdelivr.net/npm/animejs/+esm'
+  animate(svg.createDrawable('#initials path'), {
+    ease: 'easeInOutSine',
+    duration: 3000,
+    draw: '0 1',
+    delay: stagger(400, { start: 100 }),
+  })
+</script>
 
 <div class="flex flex-col items-center w-full gap-4">
   <svg
