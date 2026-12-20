@@ -30,7 +30,6 @@ const setTheme = (theme) => {
   const body = document.querySelector('body')
   const currentTheme = body.getAttribute('data-theme')
 
-  console.log('removing', currentTheme, 'adding', theme)
   body.classList.remove(currentTheme)
   body.setAttribute('data-theme', theme)
   body.classList.add(theme)
