@@ -9,6 +9,8 @@ title: Resume
 
 ✉️ [vdputteglenn@gmail.com](mailto:vdputteglenn@gmail.com) · 🔗 [LinkedIn](https://www.linkedin.com/in/glenn-van-de-putte/) · 👨‍💻 [GitHub](https://github.com/gvdp) · 🌍 [gvdp.be](https://www.gvdp.be)
 
+<a href="/resume.pdf" download>Download PDF</a>
+
 ---
 
 ## Summary

@@ -10,7 +10,8 @@
 --   * Education: "**Degree** – Institution (year)".
 --   * "**Label**: value" lists: language entries in "Languages", skill tags in
 --     "Technical Skills", plain bullets elsewhere.
---   * Raw HTML paragraphs (the <sub> footer) and horizontal rules are dropped.
+--   * Raw HTML paragraphs (the "Download PDF" link, the <sub> footer) and
+--     horizontal rules are dropped.
 
 local RIGHT_PANE = { ['Technical Skills'] = true, ['Languages'] = true, ['Interests'] = true }
 -- Sections whose "**Label**: value" lists become skill tags / language entries.
