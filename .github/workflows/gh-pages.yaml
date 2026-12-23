@@ -27,9 +27,9 @@ jobs:
       - run: pnpm install
       - run: pnpm build
       - name: Install pandoc
-        uses: pandoc/actions/setup@v1
+        uses: pandoc/actions/setup@v1.1.1
       - name: Install typst
-        uses: typst-community/setup-typst@v4
+        uses: typst-community/setup-typst@v4.3.1
       - name: Build resume PDF
         run: |
           pnpm pdf
