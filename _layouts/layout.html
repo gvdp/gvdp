@@ -14,8 +14,16 @@
       href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400..800;1,400..800&display=swap"
       rel="stylesheet"
     />
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
   </head>
   <body class="default" data-theme="default">
+    <!-- Hand-drawn line effect for .theme-xkcd in app.css. Not display: none, that breaks the filter in some browsers. -->
+    <svg class="absolute" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="wobble" x="-10%" y="-50%" width="120%" height="200%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
     <button
       type="button"
       class="fixed left-4 top-4 w-6 h-6 rounded-sm bg-prose-secondary hover:bg-primary text-secondary p-1 text-center active:animate-ping"
