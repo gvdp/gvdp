@@ -64,15 +64,9 @@ jobs:
           path: ./node_modules
           key: ${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
       - run: pnpm build
-      # The site is built with the /gvdp/ path prefix, so serve it from that subpath
-      - name: Serve build under /gvdp/
-        run: |
-          mkdir a11y-site && mv _site a11y-site/gvdp
-          python3 -m http.server 8080 --directory a11y-site &
-          timeout 30 sh -c 'until curl -sf http://localhost:8080/gvdp/ > /dev/null; do sleep 1; done'
       - name: Run axe via pa11y-ci
-        # pa11y-ci exits non-zero when it finds issues; the next step reports them
-        run: pnpm dlx pa11y-ci@4 --config .pa11yci.json --json > a11y-report.json || true
+        # Exits non-zero when it finds issues; the next step reports them, and fails if there is no report
+        run: pnpm a11y || true
       - name: Report violations
         run: |
           jq -r '
@@ -90,9 +84,18 @@ jobs:
             jq -r '
               .results | to_entries[] | .key as $url | .value[]
               | select(type == "object")
-              | "| \($url | sub("^https?://[^/]+"; "")) | \(.runnerExtras.impact // .type) | \(.code) | `\(.selector | gsub("\\|"; "\\\\|"))` |"
+              | "| \($url | sub("^https?://[^/]+"; "")) | \(.runnerExtras.impact // .type) | \(.code) | `\(.selector // "" | gsub("\\|"; "\\\\|"))` |"
             ' a11y-report.json
+            echo
+            echo 'The full JSON report is in the `a11y-report` artifact.'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Archive report
+        if: always()
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: a11y-report
+          path: a11y-report.json
+          if-no-files-found: error
 
   lighthouse:
     needs: deps

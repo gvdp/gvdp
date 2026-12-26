@@ -3,7 +3,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 
 export default defineConfig([
-  globalIgnores(['.netlify/**', 'dist/**', '_site/**']),
+  globalIgnores(['.netlify/**', 'dist/**', '_site/**', 'a11y-site/**']),
   {
     files: ['**/*.{js,mjs,cjs}'],
     plugins: { js },

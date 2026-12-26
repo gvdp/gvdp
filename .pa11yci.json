@@ -1,6 +1,7 @@
 {
   "defaults": {
     "runners": ["axe"],
+    "reporters": ["cli", ["json", { "fileName": "./a11y-report.json" }]],
     "includeWarnings": true,
     "includeNotices": true,
     "timeout": 60000,
@@ -8,5 +9,5 @@
       "args": ["--no-sandbox", "--disable-setuid-sandbox"]
     }
   },
-  "urls": ["http://localhost:8080/gvdp/", "http://localhost:8080/gvdp/resume/"]
+  "urls": ["http://127.0.0.1:8080/gvdp/", "http://127.0.0.1:8080/gvdp/resume/"]
 }

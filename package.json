@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "a11y": "pnpm dlx start-server-and-test@2.0.12 a11y:serve http://127.0.0.1:8080/gvdp/ a11y:check",
+    "a11y:check": "pnpm dlx pa11y-ci@4.0.1 --config .pa11yci.json",
+    "a11y:serve": "rm -rf a11y-site && mkdir a11y-site && cp -R _site a11y-site/gvdp && pnpm dlx http-server@14.1.1 a11y-site -a 127.0.0.1 -p 8080 -c-1 -s",
     "build": "concurrently \"pnpm:build:*\"",
     "build:11ty": "eleventy --pathprefix=/gvdp/",
     "build:css": "tailwindcss -i styles/app.css -o _site/assets/css/tailwind.css --postcss",
