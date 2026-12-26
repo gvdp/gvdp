@@ -254,15 +254,27 @@ h6 {
 /* xkcd: plain black on white. Only the lines get the #wobble filter (see layout.html), never the text */
 .theme-xkcd {
   svg#initials,
-  #theme-toggle,
+  #theme-toggle::before,
   .prose hr {
     filter: url('#wobble');
   }
 
   #theme-toggle {
-    border: 2px solid var(--theme-color-primary);
-    background-color: var(--theme-color-secondary);
+    position: relative;
+    isolation: isolate;
+    background-color: transparent;
     color: var(--theme-color-primary);
+  }
+
+  /* the outline is a separate box behind the label, so the filter leaves the text alone */
+  #theme-toggle::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 2px solid var(--theme-color-primary);
+    border-radius: inherit;
+    background-color: var(--theme-color-secondary);
   }
 
   .prose :is(h1, h2, h3) {
