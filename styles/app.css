@@ -95,6 +95,21 @@
 
     font-family: var(--font-mono);
   }
+
+  .theme-cubism {
+    --cubism-sand: #e6d8b8;
+    --cubism-ochre: #cfae72;
+    --cubism-clay: #c9a88a;
+    --cubism-mist: #c3cbca;
+    --cubism-slate: #a5b3b9;
+
+    --theme-color-primary: #22384a;
+    --theme-color-secondary: var(--cubism-sand);
+    --theme-color-prose: #3a2a1c;
+    --theme-color-prose-secondary: #2b1d12;
+
+    --font-mono: Optima, Candara, 'Noto Sans', sans-serif;
+  }
 }
 
 svg#initials {
@@ -237,6 +252,108 @@ h6 {
 
   #initials #d {
     stroke: var(--bauhaus-yellow);
+  }
+}
+
+/*
+  Cubism: the backgrounds are shards on a ::before, so the text above them stays straight.
+  All text sits on top of the facets, so every facet color needs enough contrast with the text colors.
+*/
+.theme-cubism {
+  main,
+  .prose {
+    position: relative;
+    isolation: isolate;
+  }
+
+  main::before,
+  .prose::before {
+    content: '';
+    z-index: -1;
+  }
+
+  /* main is a stacking context here, keep the button above it */
+  #theme-toggle {
+    z-index: 1;
+  }
+
+  /* fixed, so the shards keep their proportions on long pages */
+  main::before {
+    position: fixed;
+    inset: 0;
+    background:
+      linear-gradient(118deg, var(--cubism-slate), var(--cubism-mist) 24%, transparent 0),
+      linear-gradient(248deg, var(--cubism-ochre), var(--cubism-clay) 27%, transparent 0),
+      linear-gradient(28deg, var(--cubism-clay), var(--cubism-ochre) 30%, transparent 0),
+      linear-gradient(322deg, var(--cubism-mist), var(--cubism-slate) 34%, transparent 0),
+      linear-gradient(196deg, var(--cubism-mist), var(--cubism-sand) 38%, transparent 0),
+      linear-gradient(74deg, var(--cubism-ochre), var(--cubism-sand) 52%, var(--cubism-mist) 0, var(--cubism-sand));
+    clip-path: polygon(
+      0 0,
+      31% 0,
+      38% 16%,
+      47% 0,
+      100% 0,
+      100% 38%,
+      88% 47%,
+      100% 61%,
+      100% 100%,
+      69% 100%,
+      58% 86%,
+      52% 100%,
+      0 100%,
+      0 72%,
+      13% 58%,
+      0 49%
+    );
+  }
+
+  .prose::before {
+    position: absolute;
+    inset: -2rem -3rem;
+    background:
+      repeating-linear-gradient(
+        157deg,
+        var(--cubism-mist),
+        var(--cubism-sand) 14rem,
+        transparent 0 31rem,
+        var(--cubism-sand) 0,
+        var(--cubism-ochre) 43rem,
+        transparent 0 58rem
+      ),
+      repeating-linear-gradient(
+        24deg,
+        var(--cubism-sand),
+        var(--cubism-mist) 17rem,
+        var(--cubism-clay) 0,
+        var(--cubism-sand) 37rem
+      );
+    clip-path: polygon(
+      2rem 1.5rem,
+      46% 0,
+      calc(100% - 1rem) 1rem,
+      100% 17%,
+      calc(100% - 2rem) 31%,
+      calc(100% - 0.5rem) 54%,
+      calc(100% - 2.25rem) 73%,
+      100% calc(100% - 1.5rem),
+      61% 100%,
+      0.5rem calc(100% - 1rem),
+      2.25rem 82%,
+      0 63%,
+      2rem 41%,
+      0.25rem 22%
+    );
+  }
+
+  .prose {
+    --tw-prose-hr: var(--theme-color-prose);
+    --tw-prose-bullets: var(--theme-color-prose);
+  }
+
+  /* the second shadow also copies the first one, so this adds three tinted copies to the original */
+  svg#initials {
+    filter: drop-shadow(-0.6rem 0.35rem 0 #a06f2c) drop-shadow(0.45rem 0.7rem 0 #64808f);
   }
 }
 
