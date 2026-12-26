@@ -1,3 +1,15 @@
+---
+themes:
+  - id: default
+    name: Default
+  - id: theme-doenker
+    name: Doenker
+  - id: theme-matrix
+    name: Matrix
+  - id: theme-bauhaus
+    name: Bauhaus
+---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -16,29 +28,85 @@
     />
   </head>
   <body class="default" data-theme="default">
-    <button
-      type="button"
-      class="fixed left-4 top-4 w-6 h-6 rounded-sm bg-prose-secondary hover:bg-primary text-secondary p-1 text-center active:animate-ping"
-      title="Change theme"
-      id="theme-toggle"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="1.5"
-        stroke="currentColor"
-        class="hover:animate-spin"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
-        />
-      </svg>
-    </button>
     <main class="flex flex-col items-center justify-center min-h-screen w-full bg-secondary">
       <div class="flex flex-col items-center justify-around flex-1 container py-10 px-20">{{content}}</div>
     </main>
+    <section
+      id="theme-switcher"
+      aria-label="Theme"
+      class="fixed right-4 bottom-4 z-10 flex flex-col items-end gap-2 font-mono text-sm"
+    >
+      <div
+        id="theme-picker"
+        role="group"
+        aria-label="Choose a theme"
+        class="w-72 max-w-[calc(100vw-2rem)] max-h-[calc(100vh-6rem)] overflow-y-auto rounded-lg border border-prose-secondary bg-secondary text-prose-secondary p-3 shadow-lg"
+        hidden
+      >
+        <div class="grid grid-cols-3 gap-2">
+          {% for theme in themes %}
+          <button
+            type="button"
+            class="group cursor-pointer text-center"
+            data-theme-option="{{ theme.id }}"
+            data-theme-name="{{ theme.name }}"
+            aria-pressed="false"
+          >
+            <span
+              class="{{ theme.id }} block rounded-md border border-prose-secondary bg-secondary py-3 font-mono text-2xl text-primary"
+              aria-hidden="true"
+              >Aa</span
+            >
+            <span class="group-hover:underline group-aria-pressed:font-bold group-aria-pressed:underline"
+              >{{ theme.name }}</span
+            >
+          </button>
+          {% endfor %}
+        </div>
+        <button
+          type="button"
+          id="theme-shuffle"
+          class="mt-3 w-full cursor-pointer rounded-md border border-prose-secondary p-1 hover:underline"
+          aria-keyshortcuts="Shift+T"
+        >
+          <span aria-hidden="true">🎲</span> Surprise me
+        </button>
+        <p class="mt-3 text-center text-xs">Press T to switch themes, Shift+T to shuffle</p>
+      </div>
+      <div class="flex gap-1">
+        <button
+          type="button"
+          id="theme-previous"
+          class="cursor-pointer rounded-full bg-prose-secondary px-3 py-1 text-secondary hover:bg-primary"
+          aria-label="Previous theme"
+          title="Previous theme"
+        >
+          &larr;
+        </button>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="cursor-pointer rounded-full bg-prose-secondary px-3 py-1 text-secondary hover:bg-primary"
+          aria-expanded="false"
+          aria-controls="theme-picker"
+          aria-keyshortcuts="T"
+        >
+          <span aria-hidden="true">🎨</span>
+          <span class="sr-only">Theme:</span>
+          <span id="theme-name">Default</span>
+          <span aria-hidden="true">▾</span>
+          <kbd class="rounded-sm border border-current px-1 font-[inherit] text-xs" aria-hidden="true">T</kbd>
+        </button>
+        <button
+          type="button"
+          id="theme-next"
+          class="cursor-pointer rounded-full bg-prose-secondary px-3 py-1 text-secondary hover:bg-primary"
+          aria-label="Next theme"
+          title="Next theme"
+        >
+          &rarr;
+        </button>
+      </div>
+    </section>
   </body>
 </html>
