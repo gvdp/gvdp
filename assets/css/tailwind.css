@@ -795,6 +795,21 @@
     --theme-shadow-color: #ffffff;
     --font-mono: 'Share Tech', sans-serif;
   }
+  .theme-bauhaus {
+    --bauhaus-red: #d40920;
+    --bauhaus-yellow: #f7d842;
+    --bauhaus-blue: #1356a2;
+    --bauhaus-black: #0a0a0a;
+    --bauhaus-white: #f7f4ea;
+    --bauhaus-line: 8px;
+    --bauhaus-gutter: 2rem;
+    --theme-color-primary: var(--bauhaus-blue);
+    --theme-color-secondary: var(--bauhaus-white);
+    --theme-color-prose: var(--bauhaus-black);
+    --theme-color-prose-secondary: var(--bauhaus-black);
+    --font-mono: 'Jost', sans-serif;
+    font-family: var(--font-mono);
+  }
 }
 svg#initials {
   filter: drop-shadow(0px 0px 5px var(--theme-shadow-color));
@@ -804,6 +819,60 @@ svg#initials {
 }
 h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
+}
+.theme-bauhaus .prose {
+  border: var(--bauhaus-line) solid var(--bauhaus-black);
+  padding: var(--bauhaus-gutter);
+  @media (width < 48rem) {
+    --bauhaus-gutter: 1rem;
+    margin-inline: -4rem;
+  }
+}
+.theme-bauhaus .prose :is(h1, h2, h3) {
+  font-family: inherit;
+}
+.theme-bauhaus .prose hr {
+  margin: var(--bauhaus-gutter) calc(-1 * var(--bauhaus-gutter)) 0;
+  border: 0;
+  border-top: var(--bauhaus-line) solid var(--bauhaus-black);
+}
+.theme-bauhaus .prose h2 {
+  width: fit-content;
+  margin-top: calc(-1 * var(--bauhaus-line));
+  margin-left: calc(-1 * (var(--bauhaus-gutter) + var(--bauhaus-line)));
+  border: var(--bauhaus-line) solid var(--bauhaus-black);
+  padding: 0.5rem var(--bauhaus-gutter);
+}
+.theme-bauhaus .prose h2:nth-of-type(3n + 1) {
+  background-color: var(--bauhaus-red);
+  color: var(--bauhaus-white);
+}
+.theme-bauhaus .prose h2:nth-of-type(3n + 2) {
+  background-color: var(--bauhaus-yellow);
+  color: var(--bauhaus-black);
+}
+.theme-bauhaus .prose h2:nth-of-type(3n) {
+  background-color: var(--bauhaus-blue);
+  color: var(--bauhaus-white);
+}
+.theme-bauhaus main:has(#initials) {
+  --band-x: 4rem;
+  --band-y: max(2rem, 7vh);
+  --line: linear-gradient(var(--bauhaus-black) 0 0);
+  @media (width >= 48rem) {
+    --band-x: 18vw;
+  }
+  background: var(--line) left var(--band-x) top 0 / var(--bauhaus-line) 100%, var(--line) right var(--band-x) top 0 / var(--bauhaus-line) 100%, var(--line) left 0 top var(--band-y) / 100% var(--bauhaus-line), var(--line) left 0 bottom var(--band-y) / 100% var(--bauhaus-line),  linear-gradient( var(--bauhaus-yellow) 0 var(--band-y), var(--bauhaus-white) 0 30%, var(--bauhaus-black) 0 calc(30% + var(--bauhaus-line)), var(--bauhaus-red) 0 68%, var(--bauhaus-black) 0 calc(68% + var(--bauhaus-line)), var(--bauhaus-white) 0 calc(100% - var(--band-y)), var(--bauhaus-blue) 0 ) left / var(--band-x) 100%, linear-gradient( var(--bauhaus-white) 0 var(--band-y), var(--bauhaus-blue) 0 42%, var(--bauhaus-black) 0 calc(42% + var(--bauhaus-line)), var(--bauhaus-white) 0 76%, var(--bauhaus-black) 0 calc(76% + var(--bauhaus-line)), var(--bauhaus-yellow) 0 calc(100% - var(--band-y)), var(--bauhaus-white) 0 ) right / var(--band-x) 100%,  linear-gradient( to right, var(--bauhaus-white) 0 58%, var(--bauhaus-black) 0 calc(58% + var(--bauhaus-line)), var(--bauhaus-red) 0 ) top / 100% var(--band-y), linear-gradient( to right, var(--bauhaus-white) 0 36%, var(--bauhaus-black) 0 calc(36% + var(--bauhaus-line)), var(--bauhaus-yellow) 0 52%, var(--bauhaus-black) 0 calc(52% + var(--bauhaus-line)), var(--bauhaus-white) 0 ) bottom / 100% var(--band-y), var(--bauhaus-white);
+  background-repeat: no-repeat;
+}
+.theme-bauhaus #initials :is(#g-round, #g-bar, #p-vertical-bar, #p-curve) {
+  stroke: var(--bauhaus-red);
+}
+.theme-bauhaus #initials #v {
+  stroke: var(--bauhaus-blue);
+}
+.theme-bauhaus #initials #d {
+  stroke: var(--bauhaus-yellow);
 }
 @property --tw-rotate-x {
   syntax: "*";
