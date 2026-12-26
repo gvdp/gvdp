@@ -76,6 +76,25 @@
 
     --font-mono: 'Share Tech', sans-serif;
   }
+
+  .theme-bauhaus {
+    --bauhaus-red: #d40920;
+    --bauhaus-yellow: #f7d842;
+    --bauhaus-blue: #1356a2;
+    --bauhaus-black: #0a0a0a;
+    --bauhaus-white: #f7f4ea;
+    --bauhaus-line: 8px;
+    --bauhaus-gutter: 2rem;
+
+    --theme-color-primary: var(--bauhaus-blue);
+    --theme-color-secondary: var(--bauhaus-white);
+    --theme-color-prose: var(--bauhaus-black);
+    --theme-color-prose-secondary: var(--bauhaus-black);
+
+    --font-mono: 'Jost', sans-serif;
+
+    font-family: var(--font-mono);
+  }
 }
 
 svg#initials {
@@ -98,6 +117,66 @@ h4,
 h5,
 h6 {
   text-wrap: balance;
+}
+
+/* Bauhaus / Mondrian: the resume is a framed canvas, split into cells by the <hr> bars */
+.theme-bauhaus {
+  .prose {
+    border: var(--bauhaus-line) solid var(--bauhaus-black);
+    padding: var(--bauhaus-gutter);
+
+    /* win back some of the page padding on small screens, the frame needs the room */
+    @media (width < 48rem) {
+      --bauhaus-gutter: 1rem;
+      margin-inline: -4rem;
+    }
+  }
+
+  .prose :is(h1, h2, h3) {
+    font-family: inherit;
+  }
+
+  .prose hr {
+    margin: var(--bauhaus-gutter) calc(-1 * var(--bauhaus-gutter)) 0;
+    border: 0;
+    border-top: var(--bauhaus-line) solid var(--bauhaus-black);
+  }
+
+  /* the outline overlaps the bar above and the frame on the left, so the lines don't double up */
+  .prose h2 {
+    width: fit-content;
+    margin-top: calc(-1 * var(--bauhaus-line));
+    margin-left: calc(-1 * (var(--bauhaus-gutter) + var(--bauhaus-line)));
+    border: var(--bauhaus-line) solid var(--bauhaus-black);
+    padding: 0.5rem var(--bauhaus-gutter);
+  }
+
+  .prose h2:nth-of-type(3n + 1) {
+    background-color: var(--bauhaus-red);
+    color: var(--bauhaus-white);
+  }
+
+  .prose h2:nth-of-type(3n + 2) {
+    background-color: var(--bauhaus-yellow);
+    color: var(--bauhaus-black);
+  }
+
+  .prose h2:nth-of-type(3n) {
+    background-color: var(--bauhaus-blue);
+    color: var(--bauhaus-white);
+  }
+
+  #initials :is(#g-round, #g-bar, #p-vertical-bar, #p-curve) {
+    stroke: var(--bauhaus-red);
+  }
+
+  #initials #v {
+    stroke: var(--bauhaus-blue);
+  }
+
+  #initials #d {
+    stroke: var(--bauhaus-yellow);
+  }
 }
 
 /* todo: play with letter tracking https://sinja.io/blog/web-typography-quick-guide#play-with-tracking */
