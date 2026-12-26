@@ -95,10 +95,56 @@
 
     font-family: var(--font-mono);
   }
+
+  .theme-dark-side {
+    --theme-color-primary: #ffffff;
+    --theme-color-secondary: #000000;
+    --theme-color-prose: #ffffff;
+    --theme-color-prose-secondary: #ffffff;
+
+    /* red to violet; same colours as the #spectrum gradient in index.html */
+    --theme-spectrum: #ff2a2a, #ff9500, #ffe600, #2ee65c, #1fa2ff, #9b4dff;
+
+    --font-mono: '"Nimbus Mono PS", "Courier New", monospace';
+  }
 }
 
 svg#initials {
   filter: drop-shadow(0px 0px 5px var(--theme-shadow-color));
+}
+
+.theme-dark-side {
+  /* also covers the area outside <main> when overscrolling */
+  background-color: var(--theme-color-secondary);
+
+  #initials path {
+    stroke: url('#spectrum');
+  }
+
+  .prose {
+    --tw-prose-bullets: var(--theme-color-prose);
+  }
+
+  /* a thin white beam that widens as it splits into the spectrum */
+  hr {
+    height: 8px;
+    border: 0;
+    background: linear-gradient(to right, #ffffff 40%, var(--theme-spectrum));
+    clip-path: polygon(
+      0 calc(50% - 1px),
+      40% calc(50% - 1px),
+      100% 0,
+      100% 100%,
+      40% calc(50% + 1px),
+      0 calc(50% + 1px)
+    );
+  }
+
+  a:hover,
+  a:focus-visible {
+    text-decoration: none;
+    background: linear-gradient(to right, var(--theme-spectrum)) 0 100% / 100% 2px no-repeat;
+  }
 }
 
 .prose h1,

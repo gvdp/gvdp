@@ -1,4 +1,4 @@
-const themes = ['default', 'theme-doenker', 'theme-matrix', 'theme-bauhaus']
+const themes = ['default', 'theme-doenker', 'theme-matrix', 'theme-bauhaus', 'theme-dark-side']
 
 window.onload = function () {
   const theme = localStorage.getItem('theme')
