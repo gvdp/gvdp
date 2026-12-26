@@ -95,6 +95,17 @@
 
     font-family: var(--font-mono);
   }
+
+  .theme-xkcd {
+    --theme-color-primary: #000000;
+    --theme-color-secondary: #ffffff;
+    --theme-color-prose: #000000;
+    --theme-color-prose-secondary: #000000;
+
+    --font-mono: 'Patrick Hand', cursive;
+
+    font-family: var(--font-mono);
+  }
 }
 
 svg#initials {
@@ -237,6 +248,32 @@ h6 {
 
   #initials #d {
     stroke: var(--bauhaus-yellow);
+  }
+}
+
+/* xkcd: plain black on white. Only the lines get the #wobble filter (see layout.html), never the text */
+.theme-xkcd {
+  svg#initials,
+  #theme-toggle,
+  .prose hr {
+    filter: url('#wobble');
+  }
+
+  #theme-toggle {
+    border: 2px solid var(--theme-color-primary);
+    background-color: var(--theme-color-secondary);
+    color: var(--theme-color-primary);
+  }
+
+  .prose :is(h1, h2, h3) {
+    font-family: inherit;
+  }
+
+  /* the line sits in the middle of a taller box, so the filter can move it without clipping */
+  .prose hr {
+    height: 1rem;
+    border: 0;
+    background: linear-gradient(var(--theme-color-primary) 0 0) center / 100% 2px no-repeat;
   }
 }
 
