@@ -166,6 +166,67 @@ h6 {
     color: var(--bauhaus-white);
   }
 
+  /*
+    The home page gets a Mondrian grid in bands along the edges, leaving the middle cell empty.
+    The bands have to stay within the free space around the logo and links, see the padding in layout.html.
+  */
+  main:has(#initials) {
+    --band-x: 4rem;
+    --band-y: max(2rem, 7vh);
+    --line: linear-gradient(var(--bauhaus-black) 0 0);
+
+    @media (width >= 48rem) {
+      --band-x: 18vw;
+    }
+
+    background:
+      /* the lines around the middle cell */
+      var(--line) left var(--band-x) top 0 / var(--bauhaus-line) 100%,
+      var(--line) right var(--band-x) top 0 / var(--bauhaus-line) 100%,
+      var(--line) left 0 top var(--band-y) / 100% var(--bauhaus-line),
+      var(--line) left 0 bottom var(--band-y) / 100% var(--bauhaus-line),
+      /* left and right bands, including the corners */
+      linear-gradient(
+          var(--bauhaus-yellow) 0 var(--band-y),
+          var(--bauhaus-white) 0 30%,
+          var(--bauhaus-black) 0 calc(30% + var(--bauhaus-line)),
+          var(--bauhaus-red) 0 68%,
+          var(--bauhaus-black) 0 calc(68% + var(--bauhaus-line)),
+          var(--bauhaus-white) 0 calc(100% - var(--band-y)),
+          var(--bauhaus-blue) 0
+        )
+        left / var(--band-x) 100%,
+      linear-gradient(
+          var(--bauhaus-white) 0 var(--band-y),
+          var(--bauhaus-blue) 0 42%,
+          var(--bauhaus-black) 0 calc(42% + var(--bauhaus-line)),
+          var(--bauhaus-white) 0 76%,
+          var(--bauhaus-black) 0 calc(76% + var(--bauhaus-line)),
+          var(--bauhaus-yellow) 0 calc(100% - var(--band-y)),
+          var(--bauhaus-white) 0
+        )
+        right / var(--band-x) 100%,
+      /* top and bottom bands */
+      linear-gradient(
+          to right,
+          var(--bauhaus-white) 0 58%,
+          var(--bauhaus-black) 0 calc(58% + var(--bauhaus-line)),
+          var(--bauhaus-red) 0
+        )
+        top / 100% var(--band-y),
+      linear-gradient(
+          to right,
+          var(--bauhaus-white) 0 36%,
+          var(--bauhaus-black) 0 calc(36% + var(--bauhaus-line)),
+          var(--bauhaus-yellow) 0 52%,
+          var(--bauhaus-black) 0 calc(52% + var(--bauhaus-line)),
+          var(--bauhaus-white) 0
+        )
+        bottom / 100% var(--band-y),
+      var(--bauhaus-white);
+    background-repeat: no-repeat;
+  }
+
   #initials :is(#g-round, #g-bar, #p-vertical-bar, #p-curve) {
     stroke: var(--bauhaus-red);
   }
