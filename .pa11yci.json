@@ -6,6 +6,7 @@
     "includeNotices": true,
     "timeout": 60000,
     "chromeLaunchConfig": {
+      "channel": "chrome",
       "args": ["--no-sandbox", "--disable-setuid-sandbox"]
     }
   },
