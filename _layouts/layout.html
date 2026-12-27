@@ -10,6 +10,8 @@ themes:
     name: Bauhaus
   - id: theme-xkcd
     name: xkcd
+  - id: theme-moon
+    name: Moon landing
 ---
 
 <!doctype html>
@@ -29,6 +31,7 @@ themes:
       rel="stylesheet"
     />
     <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&display=swap" rel="stylesheet" />
   </head>
   <body class="default" data-theme="default">
     <!-- Hand-drawn line effect for .theme-xkcd in app.css. Not display: none, that breaks the filter in some browsers. -->
@@ -41,6 +44,15 @@ themes:
     <main class="flex flex-col items-center justify-center min-h-screen w-full bg-secondary">
       <div class="flex flex-col items-center justify-around flex-1 container py-10 px-20">{{content}}</div>
     </main>
+    <!-- Mission-control readout for .theme-moon in app.css, filled in by switch-theme.js -->
+    <p
+      id="telemetry"
+      class="fixed bottom-4 left-4 z-10 hidden font-mono text-sm"
+      data-since="2018-01"
+      title="Time since the start of my developer career"
+    >
+      T+
+    </p>
     <section
       id="theme-switcher"
       aria-label="Theme"
