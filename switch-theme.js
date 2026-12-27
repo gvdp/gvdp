@@ -1,7 +1,19 @@
 const fallbackTheme = 'theme-matrix'
 const arrowSteps = { ArrowLeft: -1, ArrowRight: 1 }
 
+// Mission elapsed time since data-since (YYYY-MM), e.g. "T+ 08Y 11M"
+const showTelemetry = () => {
+  const telemetry = document.getElementById('telemetry')
+  const [startYear, startMonth] = telemetry.dataset.since.split('-').map(Number)
+  const now = new Date()
+  const months = Math.max(0, (now.getFullYear() - startYear) * 12 + now.getMonth() + 1 - startMonth)
+  const pad = (value) => String(value).padStart(2, '0')
+  telemetry.textContent = `T+ ${pad(Math.floor(months / 12))}Y ${pad(months % 12)}M`
+}
+
 window.onload = function () {
+  showTelemetry()
+
   const switcher = document.getElementById('theme-switcher')
   const toggle = document.getElementById('theme-toggle')
   const picker = document.getElementById('theme-picker')
