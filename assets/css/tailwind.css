@@ -166,6 +166,9 @@
   }
 }
 @layer utilities {
+  .absolute {
+    position: absolute;
+  }
   .fixed {
     position: fixed;
   }
@@ -810,6 +813,14 @@
     --font-mono: 'Jost', sans-serif;
     font-family: var(--font-mono);
   }
+  .theme-xkcd {
+    --theme-color-primary: #000000;
+    --theme-color-secondary: #ffffff;
+    --theme-color-prose: #000000;
+    --theme-color-prose-secondary: #000000;
+    --font-mono: 'Patrick Hand', cursive;
+    font-family: var(--font-mono);
+  }
 }
 svg#initials {
   filter: drop-shadow(0px 0px 5px var(--theme-shadow-color));
@@ -873,6 +884,22 @@ h1, h2, h3, h4, h5, h6 {
 }
 .theme-bauhaus #initials #d {
   stroke: var(--bauhaus-yellow);
+}
+.theme-xkcd svg#initials, .theme-xkcd  #theme-toggle, .theme-xkcd  .prose hr {
+  filter: url('#wobble');
+}
+.theme-xkcd #theme-toggle {
+  border: 2px solid var(--theme-color-primary);
+  background-color: var(--theme-color-secondary);
+  color: var(--theme-color-primary);
+}
+.theme-xkcd .prose :is(h1, h2, h3) {
+  font-family: inherit;
+}
+.theme-xkcd .prose hr {
+  height: 1rem;
+  border: 0;
+  background: linear-gradient(var(--theme-color-primary) 0 0) center / 100% 2px no-repeat;
 }
 @property --tw-rotate-x {
   syntax: "*";
