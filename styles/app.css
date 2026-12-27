@@ -309,9 +309,9 @@ h6 {
 
 /*
   Moon landing: a 1969 mission-control console. Grey panels with green readouts on a drifting starfield.
-  Scoped to body, because the theme swatches in the picker carry the theme class too.
+  Scoped to html, because the theme swatches in the picker carry the theme class too.
 */
-body.theme-moon {
+html.theme-moon {
   background-color: var(--theme-color-secondary);
 
   main {
