@@ -1,5 +1,5 @@
 const fallbackTheme = 'theme-matrix'
-const arrowSteps = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }
+const arrowSteps = { ArrowLeft: -1, ArrowRight: 1 }
 
 window.onload = function () {
   const switcher = document.getElementById('theme-switcher')
@@ -17,7 +17,7 @@ window.onload = function () {
     document.body.classList.add(theme)
 
     options.forEach((option) => option.setAttribute('aria-pressed', option.dataset.themeOption === theme))
-    document.getElementById('theme-name').textContent = currentOption().dataset.themeName
+    document.getElementById('theme-name').textContent = currentOption().getAttribute('aria-label')
 
     // Save the theme preference in localStorage
     localStorage.setItem('theme', theme)
@@ -59,12 +59,10 @@ window.onload = function () {
     const isTyping = event.target.isContentEditable || event.target.matches?.('input, textarea, select')
     if (isTyping || event.ctrlKey || event.metaKey || event.altKey) return
 
-    if (event.key.toLowerCase() === 't') {
+    if (event.shiftKey && event.key.toLowerCase() === 't') {
       if (event.repeat) return
       event.preventDefault()
-      if (event.shiftKey) shuffle()
-      else if (isOpen()) close()
-      else setOpen(true)
+      shuffle()
     } else if (isOpen() && event.key === 'Escape') {
       close()
     } else if (isOpen() && !event.shiftKey && event.key in arrowSteps) {
