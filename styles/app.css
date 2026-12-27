@@ -31,8 +31,8 @@
   --shadow-color: transparent;
 
   /* todo: these are all system fonts, possibly add another local or web font */
-  --font-serif: 'ui-serif, "Times New Roman", serif';
-  --font-sans: 'Optima, Candara, "Noto Sans", source-sans-pro, sans-serif';
+  --font-serif: ui-serif, 'Times New Roman', serif;
+  --font-sans: Optima, Candara, 'Noto Sans', source-sans-pro, sans-serif;
 }
 
 :root {
@@ -54,7 +54,7 @@
     --theme-color-prose: #475569;
     --theme-color-prose-secondary: #0f172a;
 
-    --font-mono: '"Nimbus Mono PS", "Courier New", monospace';
+    --font-mono: 'Nimbus Mono PS', 'Courier New', monospace;
   }
 
   .theme-doenker {
@@ -63,7 +63,7 @@
     --theme-color-prose: #e2e8f0;
     --theme-color-prose-secondary: #bed3f0;
 
-    --font-mono: '"Nimbus Mono PS", "Courier New", monospace';
+    --font-mono: 'Nimbus Mono PS', 'Courier New', monospace;
   }
 
   .theme-matrix {
@@ -254,12 +254,12 @@ h6 {
 /* xkcd: plain black on white. Only the lines get the #wobble filter (see layout.html), never the text */
 .theme-xkcd {
   svg#initials,
-  #theme-toggle::before,
+  :is(#theme-toggle, #theme-shuffle)::before,
   .prose hr {
     filter: url('#wobble');
   }
 
-  #theme-toggle {
+  :is(#theme-toggle, #theme-shuffle) {
     position: relative;
     isolation: isolate;
     background-color: transparent;
@@ -267,7 +267,7 @@ h6 {
   }
 
   /* the outline is a separate box behind the label, so the filter leaves the text alone */
-  #theme-toggle::before {
+  :is(#theme-toggle, #theme-shuffle)::before {
     content: '';
     position: absolute;
     inset: 0;
