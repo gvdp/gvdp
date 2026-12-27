@@ -3,7 +3,7 @@ themes:
   - id: default
     name: Default
   - id: theme-doenker
-    name: Doenker
+    name: Dark
   - id: theme-matrix
     name: Matrix
   - id: theme-bauhaus
@@ -50,49 +50,27 @@ themes:
         id="theme-picker"
         role="group"
         aria-label="Choose a theme"
-        class="w-72 max-w-[calc(100vw-2rem)] max-h-[calc(100vh-6rem)] overflow-y-auto rounded-lg border border-prose-secondary bg-secondary text-prose-secondary p-3 shadow-lg"
+        class="w-56 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-md border border-prose-secondary bg-secondary text-prose-secondary shadow-lg"
         hidden
       >
-        <div class="grid grid-cols-3 gap-2">
+        <ul>
           {% for theme in themes %}
-          <button
-            type="button"
-            class="group cursor-pointer text-center"
-            data-theme-option="{{ theme.id }}"
-            data-theme-name="{{ theme.name }}"
-            aria-pressed="false"
-          >
-            <span
-              class="{{ theme.id }} block rounded-md border border-prose-secondary bg-secondary py-3 font-mono text-2xl text-primary"
-              aria-hidden="true"
-              >Aa</span
+          <li>
+            <button
+              type="button"
+              class="w-full cursor-pointer px-3 py-1 text-left hover:bg-prose-secondary hover:text-secondary focus-visible:-outline-offset-2 aria-pressed:font-bold aria-pressed:underline"
+              data-theme-option="{{ theme.id }}"
+              data-theme-name="{{ theme.name }}"
+              aria-pressed="false"
             >
-            <span class="group-hover:underline group-aria-pressed:font-bold group-aria-pressed:underline"
-              >{{ theme.name }}</span
-            >
-          </button>
+              {{ theme.name }}
+            </button>
+          </li>
           {% endfor %}
-        </div>
-        <button
-          type="button"
-          id="theme-shuffle"
-          class="mt-3 w-full cursor-pointer rounded-md border border-prose-secondary p-1 hover:underline"
-          aria-keyshortcuts="Shift+T"
-        >
-          <span aria-hidden="true">🎲</span> Surprise me
-        </button>
-        <p class="mt-3 text-center text-xs">Press T to switch themes, Shift+T to shuffle</p>
+        </ul>
+        <p class="border-t border-prose-secondary px-3 py-2 text-xs">Press T to switch themes, Shift+T to shuffle</p>
       </div>
       <div class="flex gap-1">
-        <button
-          type="button"
-          id="theme-previous"
-          class="cursor-pointer rounded-full bg-prose-secondary px-3 py-1 text-secondary hover:bg-primary"
-          aria-label="Previous theme"
-          title="Previous theme"
-        >
-          &larr;
-        </button>
         <button
           type="button"
           id="theme-toggle"
@@ -101,7 +79,6 @@ themes:
           aria-controls="theme-picker"
           aria-keyshortcuts="T"
         >
-          <span aria-hidden="true">🎨</span>
           <span class="sr-only">Theme:</span>
           <span id="theme-name">Default</span>
           <span aria-hidden="true">▾</span>
@@ -109,12 +86,23 @@ themes:
         </button>
         <button
           type="button"
-          id="theme-next"
+          id="theme-shuffle"
           class="cursor-pointer rounded-full bg-prose-secondary px-3 py-1 text-secondary hover:bg-primary"
-          aria-label="Next theme"
-          title="Next theme"
+          aria-label="Random theme"
+          aria-keyshortcuts="Shift+T"
+          title="Random theme (Shift+T)"
         >
-          &rarr;
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2"
+            stroke="currentColor"
+            class="size-4"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+          </svg>
         </button>
       </div>
     </section>
