@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -21,11 +22,6 @@
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
       </filter>
     </svg>
-    <button type="button" class="fixed left-4 top-4 w-6 h-6 rounded-sm bg-prose-secondary hover:bg-primary text-secondary p-1 text-center active:animate-ping" title="Change theme" id="theme-toggle">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="hover:animate-spin">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"></path>
-      </svg>
-    </button>
     <main class="flex flex-col items-center justify-center min-h-screen w-full bg-secondary">
       <div class="flex flex-col items-center justify-around flex-1 container py-10 px-20">
 <a href="/gvdp/" class="text-sm text-prose-secondary hover:text-primary mb-4 inline-block self-start">&larr; Home</a>
@@ -112,5 +108,54 @@
 </section>
 </div>
     </main>
+    <section id="theme-switcher" aria-label="Theme" class="fixed right-4 bottom-4 z-10 flex flex-col items-end gap-2 font-mono text-sm">
+      <div id="theme-picker" role="group" aria-label="Choose a theme" class="max-w-56 rounded-md border border-prose-secondary bg-secondary text-prose-secondary shadow-lg" hidden="">
+        <ul class="flex flex-wrap gap-1 p-2">
+          
+          <li>
+            <button type="button" class="block cursor-pointer rounded-full border-2 border-transparent p-0.5 hover:border-current aria-pressed:border-current" data-theme-option="default" aria-label="Default" title="Default" aria-pressed="false">
+              <span class="default block size-6 rounded-full border border-current bg-linear-135 from-secondary from-50% to-primary to-50%"></span>
+            </button>
+          </li>
+          
+          <li>
+            <button type="button" class="block cursor-pointer rounded-full border-2 border-transparent p-0.5 hover:border-current aria-pressed:border-current" data-theme-option="theme-doenker" aria-label="Dark" title="Dark" aria-pressed="false">
+              <span class="theme-doenker block size-6 rounded-full border border-current bg-linear-135 from-secondary from-50% to-primary to-50%"></span>
+            </button>
+          </li>
+          
+          <li>
+            <button type="button" class="block cursor-pointer rounded-full border-2 border-transparent p-0.5 hover:border-current aria-pressed:border-current" data-theme-option="theme-matrix" aria-label="Matrix" title="Matrix" aria-pressed="false">
+              <span class="theme-matrix block size-6 rounded-full border border-current bg-linear-135 from-secondary from-50% to-primary to-50%"></span>
+            </button>
+          </li>
+          
+          <li>
+            <button type="button" class="block cursor-pointer rounded-full border-2 border-transparent p-0.5 hover:border-current aria-pressed:border-current" data-theme-option="theme-bauhaus" aria-label="Bauhaus" title="Bauhaus" aria-pressed="false">
+              <span class="theme-bauhaus block size-6 rounded-full border border-current bg-linear-135 from-secondary from-50% to-primary to-50%"></span>
+            </button>
+          </li>
+          
+          <li>
+            <button type="button" class="block cursor-pointer rounded-full border-2 border-transparent p-0.5 hover:border-current aria-pressed:border-current" data-theme-option="theme-xkcd" aria-label="xkcd" title="xkcd" aria-pressed="false">
+              <span class="theme-xkcd block size-6 rounded-full border border-current bg-linear-135 from-secondary from-50% to-primary to-50%"></span>
+            </button>
+          </li>
+          
+        </ul>
+      </div>
+      <div class="flex gap-1">
+        <button type="button" id="theme-toggle" class="flex cursor-pointer items-center gap-2 rounded-full bg-prose-secondary px-3 py-1 text-secondary hover:bg-primary" aria-expanded="false" aria-controls="theme-picker">
+          <span class="sr-only">Theme: <span id="theme-name">Default</span></span>
+          <span class="size-4 rounded-full border border-current bg-linear-135 from-secondary from-50% to-primary to-50%" aria-hidden="true"></span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <button type="button" id="theme-shuffle" class="cursor-pointer rounded-full bg-prose-secondary px-3 py-1 text-secondary hover:bg-primary" aria-label="Random theme" aria-keyshortcuts="Shift+T" title="Random theme (or press Shift+T)">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
   </body>
 </html>

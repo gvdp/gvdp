@@ -1,39 +1,74 @@
-const themes = ['default', 'theme-doenker', 'theme-matrix', 'theme-bauhaus', 'theme-xkcd']
+const fallbackTheme = 'theme-matrix'
+const arrowSteps = { ArrowLeft: -1, ArrowRight: 1 }
 
 window.onload = function () {
-  const theme = localStorage.getItem('theme')
-  if (theme) {
-    // const body = document.querySelector('body')
-    // body.setAttribute('data-theme', theme)
-    // body.classList.add(theme)
-    setTheme(theme)
-  } else {
-    setTheme('theme-matrix')
-  }
+  const switcher = document.getElementById('theme-switcher')
+  const toggle = document.getElementById('theme-toggle')
+  const picker = document.getElementById('theme-picker')
+  const options = [...picker.querySelectorAll('[data-theme-option]')]
+  const themes = options.map((option) => option.dataset.themeOption)
 
-  document.getElementById('theme-toggle').addEventListener('click', function () {
-    const body = document.querySelector('body')
-    const currentTheme = body.getAttribute('data-theme')
+  const currentTheme = () => document.body.getAttribute('data-theme')
+  const currentOption = () => options[themes.indexOf(currentTheme())]
 
-    const newTheme = themes[(themes.indexOf(currentTheme) + 1) % themes.length]
-    setTheme(newTheme)
-    // body.setAttribute('data-theme', newTheme)
-    // body.classList.add(newTheme)
-    // body.classList.remove(currentTheme)
+  const setTheme = (theme) => {
+    document.body.classList.remove(currentTheme())
+    document.body.setAttribute('data-theme', theme)
+    document.body.classList.add(theme)
+
+    options.forEach((option) => option.setAttribute('aria-pressed', option.dataset.themeOption === theme))
+    document.getElementById('theme-name').textContent = currentOption().getAttribute('aria-label')
 
     // Save the theme preference in localStorage
-    // localStorage.setItem('theme', newTheme)
+    localStorage.setItem('theme', theme)
+  }
+
+  const step = (offset) => setTheme(themes[(themes.indexOf(currentTheme()) + offset + themes.length) % themes.length])
+
+  const shuffle = () => {
+    const others = themes.filter((theme) => theme !== currentTheme())
+    setTheme(others[Math.floor(Math.random() * others.length)])
+  }
+
+  const isOpen = () => !picker.hidden
+
+  const setOpen = (open) => {
+    picker.hidden = !open
+    toggle.setAttribute('aria-expanded', open)
+    if (open) currentOption().focus()
+  }
+
+  const close = () => {
+    // Don't lose the keyboard position when the focused element gets hidden
+    if (picker.contains(document.activeElement)) toggle.focus()
+    setOpen(false)
+  }
+
+  const storedTheme = localStorage.getItem('theme')
+  setTheme(themes.includes(storedTheme) ? storedTheme : fallbackTheme)
+
+  toggle.addEventListener('click', () => (isOpen() ? close() : setOpen(true)))
+  document.getElementById('theme-shuffle').addEventListener('click', shuffle)
+  options.forEach((option) => option.addEventListener('click', () => setTheme(option.dataset.themeOption)))
+
+  document.addEventListener('click', (event) => {
+    if (isOpen() && !switcher.contains(event.target)) setOpen(false)
   })
-}
 
-const setTheme = (theme) => {
-  const body = document.querySelector('body')
-  const currentTheme = body.getAttribute('data-theme')
+  document.addEventListener('keydown', (event) => {
+    const isTyping = event.target.isContentEditable || event.target.matches?.('input, textarea, select')
+    if (isTyping || event.ctrlKey || event.metaKey || event.altKey) return
 
-  body.classList.remove(currentTheme)
-  body.setAttribute('data-theme', theme)
-  body.classList.add(theme)
-
-  // Save the theme preference in localStorage
-  localStorage.setItem('theme', theme)
+    if (event.shiftKey && event.key.toLowerCase() === 't') {
+      if (event.repeat) return
+      event.preventDefault()
+      shuffle()
+    } else if (isOpen() && event.key === 'Escape') {
+      close()
+    } else if (isOpen() && !event.shiftKey && event.key in arrowSteps) {
+      event.preventDefault()
+      step(arrowSteps[event.key])
+      currentOption().focus()
+    }
+  })
 }
