@@ -59,7 +59,7 @@ window.onload = function () {
     setOpen(false)
   }
 
-  // Not setTheme: the initial theme can come from ?theme=, which must not be saved
+  // Not setTheme: only a theme the visitor picks should be saved
   updatePicker()
 
   toggle.addEventListener('click', () => (isOpen() ? close() : setOpen(true)))
