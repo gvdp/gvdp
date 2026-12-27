@@ -25,10 +25,8 @@ themes:
       {
         const themes = '{{ themes | map: "id" | join: " " }}'.split(' ')
 
-        // ?theme=matrix shows a theme without saving it, so a look can be shared by link
-        const id = new URLSearchParams(location.search).get('theme')
-        const linkedTheme = id === 'default' ? id : `theme-${id}`
-        const theme = [linkedTheme, localStorage.getItem('theme'), 'theme-matrix'].find((name) => themes.includes(name))
+        const storedTheme = localStorage.getItem('theme')
+        const theme = themes.includes(storedTheme) ? storedTheme : 'theme-matrix'
 
         document.documentElement.className = theme
         document.documentElement.dataset.theme = theme
