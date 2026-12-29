@@ -65,17 +65,14 @@ themes:
     >
       T+
     </p>
-    <section
-      id="theme-switcher"
-      aria-label="Theme"
-      class="fixed right-4 bottom-4 z-10 flex flex-col items-end gap-2 font-mono text-sm"
-    >
+    <section aria-label="Theme" class="fixed right-4 bottom-4 z-10 font-mono text-sm">
+      <!-- Shown in the top layer, so it's positioned against the viewport: bottom-13 is just above the buttons -->
       <div
         id="theme-picker"
         role="group"
         aria-label="Choose a theme"
-        class="rounded-md border border-prose-secondary bg-secondary text-prose-secondary shadow-lg"
-        hidden
+        class="fixed inset-auto right-4 bottom-13 rounded-md border border-prose-secondary bg-secondary text-prose-secondary shadow-lg"
+        popover
       >
         <ul class="grid grid-cols-3 gap-1 p-2">
           {% for theme in themes %}
@@ -99,8 +96,7 @@ themes:
           type="button"
           id="theme-toggle"
           class="flex cursor-pointer items-center gap-2 rounded-full bg-prose-secondary px-3 py-1 text-secondary hover:bg-primary"
-          aria-expanded="false"
-          aria-controls="theme-picker"
+          popovertarget="theme-picker"
         >
           <span class="sr-only">Theme: <span id="theme-name">Default</span></span>
           <span
