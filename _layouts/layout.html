@@ -62,23 +62,20 @@ themes:
         id="theme-picker"
         role="group"
         aria-label="Choose a theme"
-        class="max-w-56 rounded-md border border-prose-secondary bg-secondary text-prose-secondary shadow-lg"
+        class="rounded-md border border-prose-secondary bg-secondary text-prose-secondary shadow-lg"
         hidden
       >
-        <ul class="flex flex-wrap gap-1 p-2">
+        <ul class="grid grid-cols-2 gap-1 p-2">
           {% for theme in themes %}
           <li>
             <button
               type="button"
-              class="block cursor-pointer rounded-full border-2 border-transparent p-0.5 hover:border-current aria-pressed:border-current"
+              class="block w-full cursor-pointer rounded-md border-2 border-transparent p-0.5 hover:border-current aria-pressed:border-current"
               data-theme-option="{{ theme.id }}"
               aria-label="{{ theme.name }}"
-              title="{{ theme.name }}"
               aria-pressed="false"
             >
-              <span
-                class="{{ theme.id }} block size-6 rounded-full border border-current bg-linear-135 from-secondary from-50% to-primary to-50%"
-              ></span>
+              <span class="swatch {{ theme.id }}">{{ theme.name }}</span>
             </button>
           </li>
           {% endfor %}

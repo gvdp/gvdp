@@ -130,6 +130,28 @@ svg#initials {
   filter: drop-shadow(0px 0px 5px var(--theme-shadow-color));
 }
 
+/* A theme option in the picker. It also carries the theme's own class, which sets the colours and font used here */
+.swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid;
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--theme-color-secondary);
+  color: var(--theme-color-prose);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  white-space: nowrap;
+
+  &::before {
+    content: 'Aa';
+    color: var(--theme-color-primary);
+    font-size: 1.25rem;
+  }
+}
+
 .prose h1,
 h2,
 h3,
