@@ -65,7 +65,7 @@ themes:
         class="rounded-md border border-prose-secondary bg-secondary text-prose-secondary shadow-lg"
         hidden
       >
-        <ul class="grid grid-cols-2 gap-1 p-2">
+        <ul class="grid grid-cols-3 gap-1 p-2">
           {% for theme in themes %}
           <li>
             <button
@@ -73,9 +73,10 @@ themes:
               class="block w-full cursor-pointer rounded-md border-2 border-transparent p-0.5 hover:border-current aria-pressed:border-current"
               data-theme-option="{{ theme.id }}"
               aria-label="{{ theme.name }}"
+              title="{{ theme.name }}"
               aria-pressed="false"
             >
-              <span class="swatch {{ theme.id }}">{{ theme.name }}</span>
+              <span class="swatch {{ theme.id }}"></span>
             </button>
           </li>
           {% endfor %}
