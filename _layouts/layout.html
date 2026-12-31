@@ -1,19 +1,4 @@
----
-themes:
-  - id: default
-    name: Default
-  - id: theme-doenker
-    name: Dark
-  - id: theme-matrix
-    name: Matrix
-  - id: theme-bauhaus
-    name: Bauhaus
-  - id: theme-xkcd
-    name: xkcd
-  - id: theme-moon
-    name: Moon landing
----
-
+{% assign fallbackTheme = themes | where: "fallback", true | first -%}
 <!doctype html>
 <html lang="en" class="default" data-theme="default">
   <head>
@@ -26,7 +11,7 @@ themes:
         const themes = '{{ themes | map: "id" | join: " " }}'.split(' ')
 
         const storedTheme = localStorage.getItem('theme')
-        const theme = themes.includes(storedTheme) ? storedTheme : 'theme-matrix'
+        const theme = themes.includes(storedTheme) ? storedTheme : '{{ fallbackTheme.id }}'
 
         document.documentElement.className = theme
         document.documentElement.dataset.theme = theme
