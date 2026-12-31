@@ -15,7 +15,6 @@ window.onload = function () {
   showTelemetry()
 
   const root = document.documentElement
-  const switcher = document.getElementById('theme-switcher')
   const toggle = document.getElementById('theme-toggle')
   const picker = document.getElementById('theme-picker')
   const options = [...picker.querySelectorAll('[data-theme-option]')]
@@ -45,29 +44,19 @@ window.onload = function () {
     setTheme(others[Math.floor(Math.random() * others.length)])
   }
 
-  const isOpen = () => !picker.hidden
-
-  const setOpen = (open) => {
-    picker.hidden = !open
-    toggle.setAttribute('aria-expanded', open)
-    if (open) currentOption().focus()
-  }
-
-  const close = () => {
-    // Don't lose the keyboard position when the focused element gets hidden
-    if (picker.contains(document.activeElement)) toggle.focus()
-    setOpen(false)
-  }
+  const isOpen = () => picker.matches(':popover-open')
 
   // Not setTheme: only a theme the visitor picks should be saved
   updatePicker()
 
-  toggle.addEventListener('click', () => (isOpen() ? close() : setOpen(true)))
   document.getElementById('theme-shuffle').addEventListener('click', shuffle)
   options.forEach((option) => option.addEventListener('click', () => setTheme(option.dataset.themeOption)))
 
-  document.addEventListener('click', (event) => {
-    if (isOpen() && !switcher.contains(event.target)) setOpen(false)
+  // The browser opens and closes the picker (popovertarget in layout.html), this only places the focus
+  picker.addEventListener('toggle', (event) => {
+    if (event.newState === 'open') currentOption().focus()
+    // An outside click can leave nothing focused; don't steal focus if it landed on another control
+    else if (document.activeElement === document.body) toggle.focus()
   })
 
   document.addEventListener('keydown', (event) => {
@@ -78,8 +67,6 @@ window.onload = function () {
       if (event.repeat) return
       event.preventDefault()
       shuffle()
-    } else if (isOpen() && event.key === 'Escape') {
-      close()
     } else if (isOpen() && !event.shiftKey && event.key in arrowSteps) {
       event.preventDefault()
       step(arrowSteps[event.key])
