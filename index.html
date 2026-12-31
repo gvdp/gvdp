@@ -1,10 +1,22 @@
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="default" data-theme="default">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GVDP</title>
+    <script>
+      // Inline and before the stylesheet, so the page never renders in the wrong theme
+      {
+        const themes = 'default theme-doenker theme-matrix theme-bauhaus theme-xkcd theme-moon'.split(' ')
+
+        const storedTheme = localStorage.getItem('theme')
+        const theme = themes.includes(storedTheme) ? storedTheme : 'theme-matrix'
+
+        document.documentElement.className = theme
+        document.documentElement.dataset.theme = theme
+      }
+    </script>
     <link rel="icon" href="/gvdp/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/gvdp/assets/css/tailwind.css">
     <script src="/gvdp/switch-theme.js"></script>
@@ -15,7 +27,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
   </head>
-  <body class="default" data-theme="default">
+  <body>
     <!-- Hand-drawn line effect for .theme-xkcd in app.css. Not display: none, that breaks the filter in some browsers. -->
     <svg class="absolute" width="0" height="0" aria-hidden="true" focusable="false">
       <filter id="wobble" x="-10%" y="-50%" width="120%" height="200%">

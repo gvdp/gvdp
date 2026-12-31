@@ -1,4 +1,3 @@
-const fallbackTheme = 'theme-matrix'
 const arrowSteps = { ArrowLeft: -1, ArrowRight: 1 }
 
 // Mission elapsed time since data-since (YYYY-MM), e.g. "T+ 08Y 11M"
@@ -11,25 +10,29 @@ const showTelemetry = () => {
   telemetry.textContent = `T+ ${pad(Math.floor(months / 12))}Y ${pad(months % 12)}M`
 }
 
+// The initial theme is set on <html> by the inline script in _layouts/layout.html, before the first paint
 window.onload = function () {
   showTelemetry()
 
+  const root = document.documentElement
   const switcher = document.getElementById('theme-switcher')
   const toggle = document.getElementById('theme-toggle')
   const picker = document.getElementById('theme-picker')
   const options = [...picker.querySelectorAll('[data-theme-option]')]
   const themes = options.map((option) => option.dataset.themeOption)
 
-  const currentTheme = () => document.body.getAttribute('data-theme')
+  const currentTheme = () => root.dataset.theme
   const currentOption = () => options[themes.indexOf(currentTheme())]
 
-  const setTheme = (theme) => {
-    document.body.classList.remove(currentTheme())
-    document.body.setAttribute('data-theme', theme)
-    document.body.classList.add(theme)
-
-    options.forEach((option) => option.setAttribute('aria-pressed', option.dataset.themeOption === theme))
+  const updatePicker = () => {
+    options.forEach((option) => option.setAttribute('aria-pressed', option === currentOption()))
     document.getElementById('theme-name').textContent = currentOption().getAttribute('aria-label')
+  }
+
+  const setTheme = (theme) => {
+    root.classList.replace(currentTheme(), theme)
+    root.dataset.theme = theme
+    updatePicker()
 
     // Save the theme preference in localStorage
     localStorage.setItem('theme', theme)
@@ -56,8 +59,8 @@ window.onload = function () {
     setOpen(false)
   }
 
-  const storedTheme = localStorage.getItem('theme')
-  setTheme(themes.includes(storedTheme) ? storedTheme : fallbackTheme)
+  // Not setTheme: only a theme the visitor picks should be saved
+  updatePicker()
 
   toggle.addEventListener('click', () => (isOpen() ? close() : setOpen(true)))
   document.getElementById('theme-shuffle').addEventListener('click', shuffle)
