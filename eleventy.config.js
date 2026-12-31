@@ -9,6 +9,7 @@ export default async function (eleventyConfig) {
     dir: {
       input: 'site',
       layouts: '../_layouts',
+      data: '../_data',
     },
   }
 }
